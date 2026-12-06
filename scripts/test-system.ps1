@@ -3,7 +3,7 @@
 # ==============================================================================
 
 Write-Host "======================================================================" -ForegroundColor Cyan
-Write-Host "   BẮT ĐẦU KIỂM THỬ HỆ THỐNG MICROSERVICES SÀN ĐỒ CÔNG NGHỆ (TX2)     " -ForegroundColor Cyan
+Write-Host "   BẮT ĐẦU KIỂM THỬ HỆ THỐNG MICROSERVICES SÀN ĐỒ CÔNG NGHỆ (CUỐI KỲ) " -ForegroundColor Cyan
 Write-Host "======================================================================" -ForegroundColor Cyan
 
 $GATEWAY = "http://localhost:8080"
@@ -11,9 +11,10 @@ $AUTH = "http://localhost:8082"
 $CATALOG = "http://localhost:8081"
 $ORDER = "http://localhost:8083"
 $NOTIF = "http://localhost:8084"
+$AI = "http://localhost:8085"
 
 # 1. Kiểm tra trạng thái các Service
-Write-Host "`n[1/5] Kiểm tra Health Checks..." -ForegroundColor Yellow
+Write-Host "`n[1/6] Kiểm tra Health Checks..." -ForegroundColor Yellow
 
 function Test-Endpoint($name, $url) {
     try {
@@ -31,9 +32,10 @@ Test-Endpoint "Catalog Service (WebFlux + Mongo)" "$CATALOG/actuator/health"
 Test-Endpoint "Auth Service (JWT + PostgreSQL)" "$AUTH/actuator/health"
 Test-Endpoint "Order Service (DDD + RabbitMQ)" "$ORDER/actuator/health"
 Test-Endpoint "Notification Service (Quarkus)" "$NOTIF/api/notifications/status"
+Test-Endpoint "AI Assistant Service (FastAPI + RAG)" "$AI/api/ai/health"
 
 # 2. Xác thực người dùng (Auth Flow)
-Write-Host "`n[2/5] Kiem tra Auth Service & Cap phat JWT Token..." -ForegroundColor Yellow
+Write-Host "`n[2/6] Kiem tra Auth Service & Cap phat JWT Token..." -ForegroundColor Yellow
 $loginPayload = @{
     username = "admin"
     password = "admin123"
@@ -49,7 +51,7 @@ try {
 }
 
 # 3. Tra cứu danh mục linh kiện (Catalog WebFlux Flow)
-Write-Host "`n[3/5] Kiem tra Catalog Service (WebFlux Reactive)..." -ForegroundColor Yellow
+Write-Host "`n[3/6] Kiem tra Catalog Service (WebFlux Reactive)..." -ForegroundColor Yellow
 try {
     $products = Invoke-RestMethod -Uri "$GATEWAY/api/products" -Method Get
     Write-Host "  [OK] Da lay duoc $($products.Count) linh kien tu MongoDB reactive:" -ForegroundColor Green
@@ -62,7 +64,7 @@ try {
 }
 
 # 4. Đặt hàng qua Order Service (Yêu cầu JWT Token bảo vệ)
-Write-Host "`n[4/5] Kiem tra Dat hang (Order Service with Tactical DDD & ACL)..." -ForegroundColor Yellow
+Write-Host "`n[4/6] Kiem tra Dat hang (Order Service with Tactical DDD & ACL)..." -ForegroundColor Yellow
 if ($TOKEN -and $firstProduct) {
     $orderPayload = @{
         customerId = 1
@@ -96,7 +98,7 @@ if ($TOKEN -and $firstProduct) {
 }
 
 # 5. Kiểm tra sự kiện tại Notification Service (Quarkus)
-Write-Host "`n[5/5] Kiem tra Notification Service (Quarkus AMQP Consumer)..." -ForegroundColor Yellow
+Write-Host "`n[5/6] Kiem tra Notification Service (Quarkus AMQP Consumer)..." -ForegroundColor Yellow
 Start-Sleep -Seconds 2
 try {
     $notifs = Invoke-RestMethod -Uri "$GATEWAY/api/notifications" -Method Get
@@ -106,6 +108,25 @@ try {
     }
 } catch {
     Write-Host "  [INFO] Co the kiem tra truc tiep tren Notification Service tai $NOTIF/api/notifications" -ForegroundColor DarkGray
+}
+
+# 6. Kiểm tra AI Assistant Service (RAG PC Build Advisor)
+Write-Host "`n[6/6] Kiem tra AI Assistant Service (RAG PC Build Advisor)..." -ForegroundColor Yellow
+$aiPayload = @{
+    message = "Tu van cho toi bo PC 25 trieu choi game Black Myth Wukong"
+    budget = 25000000
+    purpose = "gaming"
+} | ConvertTo-Json
+
+try {
+    $aiRes = Invoke-RestMethod -Uri "$GATEWAY/api/ai/chat" -Method Post -Body $aiPayload -ContentType "application/json"
+    Write-Host "  [OK] AI Service da phan tich RAG thanh cong! (Fallback: $($aiRes.is_fallback))" -ForegroundColor Green
+    Write-Host "       So linh kien de xuat: $($aiRes.recommended_products.Count)" -ForegroundColor Cyan
+    foreach ($p in $aiRes.recommended_products) {
+        Write-Host "       + [$($p.category)] $($p.name) - $($p.price) VND" -ForegroundColor DarkCyan
+    }
+} catch {
+    Write-Host "  [INFO] Co the kiem tra truc tiep tren AI Service tai $AI/api/ai/health hoac $GATEWAY/api/ai/chat" -ForegroundColor DarkGray
 }
 
 Write-Host "`n======================================================================" -ForegroundColor Cyan
