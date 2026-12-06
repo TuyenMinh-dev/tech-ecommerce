@@ -13,7 +13,7 @@
 ---
 
 ## 📌 Giới thiệu Đề tài
-- **Tác giả:** Lê Minh Tuyên (Khoa Công nghệ Thông tin - Đại học Công nghiệp Hà Nội - HaUI)
+- **Tác giả:** Lê Minh Tuyên (MSV: 2024609044 - Khoa Công nghệ Thông tin - Đại học Công nghiệp Hà Nội - HaUI)
 - **Giảng viên hướng dẫn:** ThS. Hà Mạnh Đào
 - **Học phần:** Phát triển phần mềm hướng dịch vụ (TX2)
 - **Mô hình kiến trúc:** Microservices Architecture, Domain-Driven Design (DDD), Polyglot Persistence, Event-Driven Architecture, Reactive Non-Blocking (Spring WebFlux + Quarkus).
