@@ -1,0 +1,114 @@
+import {
+  AiChatResponse,
+  AiHealthStatus,
+  AuthUser,
+  NotificationRecord,
+  Order,
+  Product,
+} from '../types'
+
+async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(options?.headers || {}),
+    },
+  })
+
+  if (!res.ok) {
+    let errMsg = `Lỗi HTTP ${res.status}`
+    try {
+      const errBody = await res.json()
+      errMsg = errBody.error || errBody.message || errBody.detail || errMsg
+    } catch {
+      // ignore json parse failure
+    }
+    throw new Error(errMsg)
+  }
+
+  return res.json() as Promise<T>
+}
+
+export const formatVnd = (amount: number): string =>
+  `${Math.round(amount).toLocaleString('vi-VN')} ₫`
+
+export const catalogApi = {
+  getAll: () => requestJson<Product[]>('/api/products'),
+}
+
+export const aiApi = {
+  health: () => requestJson<AiHealthStatus>('/api/ai/health'),
+  chat: (message: string, budget?: number, purpose?: string) =>
+    requestJson<AiChatResponse>('/api/ai/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        message,
+        ...(budget ? { budget } : {}),
+        ...(purpose ? { purpose } : {}),
+      }),
+    }),
+}
+
+export const authApi = {
+  login: (username: string, password: string) =>
+    requestJson<AuthUser>('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password }),
+    }),
+  register: (payload: {
+    username: string
+    password: string
+    email: string
+    fullName: string
+  }) =>
+    requestJson<AuthUser>('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+}
+
+export const orderApi = {
+  listByCustomer: (token: string, customerId?: number) => {
+    const query = customerId ? `?customerId=${customerId}` : ''
+    return requestJson<Order[]>(`/api/orders${query}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+  },
+  create: (
+    token: string,
+    payload: {
+      customerId: number
+      customerName: string
+      customerEmail: string
+      shippingAddress: string
+      notes: string
+      items: Array<{
+        productId: string
+        productName: string
+        unitPrice: number
+        quantity: number
+      }>
+    },
+  ) =>
+    requestJson<Order>('/api/orders', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+  pay: (token: string, orderId: number) =>
+    requestJson<Order>(`/api/orders/${orderId}/pay`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+  cancel: (token: string, orderId: number, reason: string) =>
+    requestJson<Order>(`/api/orders/${orderId}/cancel`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ reason }),
+    }),
+}
+
+export const notificationApi = {
+  list: () => requestJson<NotificationRecord[]>('/api/notifications'),
+}
