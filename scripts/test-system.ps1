@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # Tech Ecommerce Microservices - Kịch bản kiểm thử toàn diện hệ thống (End-to-End)
 # ==============================================================================
 
@@ -19,10 +19,10 @@ Write-Host "`n[1/6] Kiểm tra Health Checks..." -ForegroundColor Yellow
 function Test-Endpoint($name, $url) {
     try {
         $res = Invoke-RestMethod -Uri $url -Method Get -TimeoutSec 3 -ErrorAction Stop
-        Write-Host "  [OK] $name: Dang hoat dong tot" -ForegroundColor Green
+        Write-Host "  [OK] ${name}: Dang hoat dong tot" -ForegroundColor Green
         return $true
     } catch {
-        Write-Host "  [WARN] $name: Chua san sang tai $url" -ForegroundColor Red
+        Write-Host "  [WARN] ${name}: Chua san sang tai $url" -ForegroundColor Red
         return $false
     }
 }
