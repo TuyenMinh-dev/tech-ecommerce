@@ -38,6 +38,10 @@ public class User {
     @Column(nullable = false, length = 20)
     private String role = "ROLE_CUSTOMER"; // ROLE_CUSTOMER, ROLE_ADMIN, ROLE_STAFF
 
+    @Builder.Default
+    @Column(name = "email_verified")
+    private Boolean emailVerified = false;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private Instant createdAt;
