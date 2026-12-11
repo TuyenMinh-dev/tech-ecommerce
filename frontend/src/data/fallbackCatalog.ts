@@ -5,6 +5,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'CPU-AMD-R5-7600X',
     sku: 'CPU-AMD-R5-7600X',
+    imageUrl: '/images/products/CPU-AMD-R5-7600X.svg',
     name: 'CPU AMD Ryzen 5 7600X',
     category: 'CPU',
     brand: 'AMD',
@@ -16,6 +17,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'CPU-INTEL-I3-12100F',
     sku: 'CPU-INTEL-I3-12100F',
+    imageUrl: '/images/products/CPU-INTEL-I3-12100F.svg',
     name: 'CPU Intel Core i3-12100F',
     category: 'CPU',
     brand: 'Intel',
@@ -27,6 +29,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'CPU-INTEL-I5-13400F',
     sku: 'CPU-INTEL-I5-13400F',
+    imageUrl: '/images/products/CPU-INTEL-I5-13400F.svg',
     name: 'CPU Intel Core i5-13400F',
     category: 'CPU',
     brand: 'Intel',
@@ -38,6 +41,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'CPU-INTEL-I7-14700K',
     sku: 'CPU-INTEL-I7-14700K',
+    imageUrl: '/images/products/CPU-INTEL-I7-14700K.svg',
     name: 'CPU Intel Core i7-14700K',
     category: 'CPU',
     brand: 'Intel',
@@ -49,6 +53,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'MAIN-ASUS-H610M-D4',
     sku: 'MAIN-ASUS-H610M-D4',
+    imageUrl: '/images/products/MAIN-ASUS-H610M-D4.svg',
     name: 'Mainboard ASUS PRIME H610M-K D4',
     category: 'MAINBOARD',
     brand: 'ASUS',
@@ -60,6 +65,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'MAIN-ASUS-B760M-D5',
     sku: 'MAIN-ASUS-B760M-D5',
+    imageUrl: '/images/products/MAIN-ASUS-B760M-D5.svg',
     name: 'Mainboard ASUS TUF GAMING B760M-PLUS WIFI II',
     category: 'MAINBOARD',
     brand: 'ASUS',
@@ -71,6 +77,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'MAIN-MSI-B650M-P',
     sku: 'MAIN-MSI-B650M-P',
+    imageUrl: '/images/products/MAIN-MSI-B650M-P.svg',
     name: 'Mainboard MSI PRO B650M-P',
     category: 'MAINBOARD',
     brand: 'MSI',
@@ -82,6 +89,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'VGA-GIGA-RX6600-8G',
     sku: 'VGA-GIGA-RX6600-8G',
+    imageUrl: '/images/products/VGA-GIGA-RX6600-8G.svg',
     name: 'Card màn hình Gigabyte Radeon RX 6600 EAGLE 8GB',
     category: 'GPU',
     brand: 'Gigabyte',
@@ -93,6 +101,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'VGA-MSI-RTX4060-8G',
     sku: 'VGA-MSI-RTX4060-8G',
+    imageUrl: '/images/products/VGA-MSI-RTX4060-8G.svg',
     name: 'Card màn hình MSI GeForce RTX 4060 VENTUS 2X BLACK 8GB OC',
     category: 'GPU',
     brand: 'MSI',
@@ -104,6 +113,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'VGA-ASUS-RTX4070S-12G',
     sku: 'VGA-ASUS-RTX4070S-12G',
+    imageUrl: '/images/products/VGA-ASUS-RTX4070S-12G.svg',
     name: 'Card màn hình ASUS Dual GeForce RTX 4070 SUPER 12GB',
     category: 'GPU',
     brand: 'ASUS',
@@ -115,6 +125,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'RAM-KINGSTON-16G-DDR4',
     sku: 'RAM-KINGSTON-16G-DDR4',
+    imageUrl: '/images/products/RAM-KINGSTON-16G-DDR4.svg',
     name: 'RAM Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz',
     category: 'RAM',
     brand: 'Kingston',
@@ -126,6 +137,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'RAM-CORSAIR-VEN-32G-DDR5',
     sku: 'RAM-CORSAIR-VEN-32G-DDR5',
+    imageUrl: '/images/products/RAM-CORSAIR-VEN-32G-DDR5.svg',
     name: 'RAM Corsair Vengeance 32GB (2x16GB) DDR5 6000MHz RGB',
     category: 'RAM',
     brand: 'Corsair',
@@ -137,6 +149,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'SSD-KINGSTON-NV2-500G',
     sku: 'SSD-KINGSTON-NV2-500G',
+    imageUrl: '/images/products/SSD-KINGSTON-NV2-500G.svg',
     name: 'Ổ cứng SSD Kingston NV2 500GB M.2 NVMe PCIe Gen 4.0',
     category: 'STORAGE',
     brand: 'Kingston',
@@ -148,6 +161,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'SSD-SAMSUNG-990PRO-1TB',
     sku: 'SSD-SAMSUNG-990PRO-1TB',
+    imageUrl: '/images/products/SSD-SAMSUNG-990PRO-1TB.svg',
     name: 'Ổ cứng SSD Samsung 990 Pro 1TB M.2 NVMe PCIe Gen 4.0',
     category: 'STORAGE',
     brand: 'Samsung',
@@ -159,6 +173,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'PSU-DEEPCOOL-PK650D',
     sku: 'PSU-DEEPCOOL-PK650D',
+    imageUrl: '/images/products/PSU-DEEPCOOL-PK650D.svg',
     name: 'Nguồn máy tính DeepCool PK650D 650W 80 Plus Bronze',
     category: 'PSU',
     brand: 'DeepCool',
@@ -170,6 +185,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
   {
     id: 'PSU-CORSAIR-RM750E',
     sku: 'PSU-CORSAIR-RM750E',
+    imageUrl: '/images/products/PSU-CORSAIR-RM750E.svg',
     name: 'Nguồn máy tính Corsair RM750e 750W 80 Plus Gold Full Modular',
     category: 'PSU',
     brand: 'Corsair',

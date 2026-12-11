@@ -7,6 +7,7 @@ export interface Product {
   price: number
   stock: number
   status: string
+  imageUrl?: string
   attributes: Record<string, string | number | boolean>
 }
 
@@ -16,6 +17,14 @@ export interface AuthUser {
   username: string
   email: string
   role: string
+}
+
+export interface SendOtpResponse {
+  sent: boolean
+  deliveryMode: 'smtp' | 'simulation'
+  expiryMinutes: number
+  message: string
+  demoOtp?: string
 }
 
 export interface CartItem {

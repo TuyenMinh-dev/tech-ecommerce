@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="250" viewBox="0 0 360 250" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="360" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="250" rx="16" fill="url(#bg)"/>
+  <circle cx="180" cy="105" r="78" fill="#10b981" fill-opacity="0.16"/>
+  <rect x="18" y="16" width="88" height="24" rx="12" fill="rgba(255,255,255,0.12)"/>
+  <text x="62" y="32" text-anchor="middle" fill="#e2e8f0" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800">MSI</text>
+  <rect x="268" y="16" width="74" height="24" rx="12" fill="#10b981" fill-opacity="0.25"/>
+  <text x="305" y="32" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">GPU</text>
+  
+        <rect x="65" y="56" width="230" height="106" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="3.5"/>
+        <circle cx="132" cy="109" r="34" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+        <circle cx="132" cy="109" r="11" fill="#10b981"/>
+        <circle cx="228" cy="109" r="34" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+        <circle cx="228" cy="109" r="11" fill="#10b981"/>
+        <rect x="95" y="162" width="110" height="8" rx="3" fill="#eab308"/>
+  <text x="180" y="212" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="800">RTX 4060</text>
+  <text x="180" y="233" text-anchor="middle" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">VENTUS 2X 8GB</text>
+</svg>

@@ -33,7 +33,13 @@ export function ProductDetailModal({
 
         <div className="detail-body">
           <div className="detail-visual-box">
-            <ProductVisual category={product.category} brand={product.brand} size="lg" />
+            <ProductVisual
+              category={product.category}
+              brand={product.brand}
+              imageUrl={product.imageUrl || `/images/products/${product.sku}.svg`}
+              alt={product.name}
+              size="lg"
+            />
             <div className="detail-brand-pill">{product.brand} Chính hãng</div>
           </div>
 
