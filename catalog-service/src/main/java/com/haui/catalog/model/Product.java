@@ -30,7 +30,7 @@ public class Product {
 
     private String name;
 
-    private String category; // CPU, GPU, RAM, MAINBOARD, STORAGE, PERIPHERAL
+    private String category; // CPU, GPU, RAM, MAINBOARD, STORAGE, PSU, PERIPHERAL
 
     private String brand;
 
@@ -40,6 +40,8 @@ public class Product {
 
     @Builder.Default
     private String status = "ACTIVE"; // ACTIVE, OUT_OF_STOCK, DISCONTINUED
+
+    private String imageUrl;
 
     /**
      * Bảng thông số kỹ thuật động (Dynamic Hardware Specifications)
