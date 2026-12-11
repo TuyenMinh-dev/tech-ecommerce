@@ -43,12 +43,12 @@ export function Header({
               <Truck size={13} /> Giao nhanh 2h • Đóng gói chống sốc
             </span>
             <span>
-              <Headphones size={13} /> Hotline: 1900 2024 (HaUI Tech)
+              <Headphones size={13} /> Hotline: 033.760.3134 (Lê Minh Tuyên)
             </span>
           </div>
           <span className={`status-pill ${backendOnline ? '' : 'offline'}`}>
             <span className="dot" />
-            {backendOnline ? 'Gateway :8080 Online' : 'Chế độ Demo Offline'}
+          
           </span>
         </div>
       </div>
@@ -109,12 +109,12 @@ export function Header({
             </button>
 
             {user ? (
-              <button className="header-action-btn" onClick={onLogout} title="Bấm để đăng xuất">
+              <button className="header-action-btn" onClick={onOpenAuth} title="Quản lý tài khoản & Đổi mật khẩu">
                 <User size={19} />
                 <div className="action-text">
                   <span className="action-label">{user.username}</span>
                   <span className="action-value" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    Đăng xuất <LogOut size={12} />
+                    Đổi MK / Thoát
                   </span>
                 </div>
               </button>

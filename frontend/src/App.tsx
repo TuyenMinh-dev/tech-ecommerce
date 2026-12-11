@@ -212,7 +212,12 @@ export default function App() {
       )}
 
       {authOpen && (
-        <AuthModal onClose={() => setAuthOpen(false)} onAuthenticated={handleAuthenticated} />
+        <AuthModal
+          currentUser={user}
+          onClose={() => setAuthOpen(false)}
+          onAuthenticated={handleAuthenticated}
+          onLogout={handleLogout}
+        />
       )}
     </div>
   )
