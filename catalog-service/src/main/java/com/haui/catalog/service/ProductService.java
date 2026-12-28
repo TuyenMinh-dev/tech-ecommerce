@@ -58,6 +58,7 @@ public class ProductService {
                     if (updateReq.getPrice() != null) existing.setPrice(updateReq.getPrice());
                     if (updateReq.getStock() != null) existing.setStock(updateReq.getStock());
                     if (updateReq.getStatus() != null) existing.setStatus(updateReq.getStatus());
+                    if (updateReq.getImageUrl() != null) existing.setImageUrl(updateReq.getImageUrl());
                     if (updateReq.getAttributes() != null && !updateReq.getAttributes().isEmpty()) {
                         existing.getAttributes().putAll(updateReq.getAttributes());
                     }

@@ -15,4 +15,5 @@ public class RegisterRequest {
     private String email;
     private String fullName;
     private String role; // optional, default ROLE_CUSTOMER
+    private String otpCode; // verified when provided
 }

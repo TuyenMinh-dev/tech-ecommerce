@@ -324,7 +324,14 @@ public class DataInitializer implements CommandLineRunner {
                             p9, p10, p11, p12, p13, p14, p15, p16
                     ));
                 })
-                .doOnComplete(() -> log.info("Nạp dữ liệu Catalog mẫu thành công!"))
+                .thenMany(productRepository.findAll()
+                        .filter(p -> p.getImageUrl() == null || p.getImageUrl().isBlank())
+                        .flatMap(p -> {
+                            p.setImageUrl("/images/products/" + p.getSku() + ".svg");
+                            p.setUpdatedAt(Instant.now());
+                            return productRepository.save(p);
+                        }))
+                .doOnComplete(() -> log.info("Nạp dữ liệu Catalog mẫu và đồng bộ imageUrl thành công!"))
                 .subscribe();
     }
 }
