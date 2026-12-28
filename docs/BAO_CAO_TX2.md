@@ -6,6 +6,7 @@
 ### THÔNG TIN CHUNG
 - **Đề tài:** Thiết kế và Xây dựng Hệ thống Microservices Hiệu năng cao cho Sàn Thương mại Điện tử Đồ Công nghệ và Linh kiện Máy tính (*High-Performance Distributed Tech Ecommerce Platform*).
 - **Sinh viên thực hiện:** Lê Minh Tuyên
+- **Mã sinh viên:** 2024609044
 - **Giảng viên hướng dẫn:** ThS. Hà Mạnh Đào
 - **Trường:** Đại học Công nghiệp Hà Nội (HaUI) - Khoa Công nghệ Thông tin
 - **Source Code Repository:** `https://github.com/TuyenMinh-dev/tech-ecommerce`

@@ -102,6 +102,11 @@ services:
       POSTGRES_PORT: 5432
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgrespassword
+      MAIL_HOST: ${MAIL_HOST:-smtp.gmail.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      OTP_DEMO_MODE: ${OTP_DEMO_MODE:-true}
     depends_on:
       postgres:
         condition: service_healthy
@@ -162,6 +167,25 @@ services:
         limits:
           memory: 192M
 
+  ai-assistant-service:
+    build:
+      context: ./ai-assistant-service
+    container_name: ai-assistant-service
+    ports:
+      - "8085:8085"
+    environment:
+      CATALOG_SERVICE_URL: http://catalog-service:8081
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      catalog-service:
+        condition: service_started
+    networks:
+      - micro-net
+    deploy:
+      resources:
+        limits:
+          memory: 192M
+
   api-gateway:
     build:
       context: ./api-gateway
@@ -173,6 +197,7 @@ services:
       CATALOG_SERVICE_URL: http://catalog-service:8081
       ORDER_SERVICE_URL: http://order-service:8083
       NOTIFICATION_SERVICE_URL: http://notification-service:8084
+      AI_SERVICE_URL: http://ai-assistant-service:8085
     depends_on:
       auth-service:
         condition: service_started
@@ -182,12 +207,31 @@ services:
         condition: service_started
       notification-service:
         condition: service_started
+      ai-assistant-service:
+        condition: service_started
     networks:
       - micro-net
     deploy:
       resources:
         limits:
           memory: 384M
+
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      api-gateway:
+        condition: service_started
+    networks:
+      - micro-net
+    deploy:
+      resources:
+        limits:
+          memory: 128M
 
 networks:
   micro-net:
