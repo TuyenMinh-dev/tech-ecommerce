@@ -329,7 +329,12 @@ export function CatalogView({
               </div>
 
               <div className="card-visual-wrap" onClick={() => onInspectProduct(product)}>
-                <ProductVisual category={product.category} brand={product.brand} />
+                <ProductVisual
+                  category={product.category}
+                  brand={product.brand}
+                  imageUrl={product.imageUrl || `/images/products/${product.sku}.svg`}
+                  alt={product.name}
+                />
               </div>
 
               <div className="card-body">

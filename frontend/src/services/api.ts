@@ -5,6 +5,7 @@ import {
   NotificationRecord,
   Order,
   Product,
+  SendOtpResponse,
 } from '../types'
 
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
@@ -56,14 +57,36 @@ export const authApi = {
       method: 'POST',
       body: JSON.stringify({ username, password }),
     }),
+  sendOtp: (email: string, purpose: 'REGISTER' | 'RESET_PASSWORD') =>
+    requestJson<SendOtpResponse>('/api/auth/send-otp', {
+      method: 'POST',
+      body: JSON.stringify({ email, purpose }),
+    }),
   register: (payload: {
     username: string
     password: string
     email: string
     fullName: string
+    otpCode?: string
   }) =>
     requestJson<AuthUser>('/api/auth/register', {
       method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  forgotPassword: (email: string) =>
+    requestJson<SendOtpResponse>('/api/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email, purpose: 'RESET_PASSWORD' }),
+    }),
+  resetPassword: (payload: { email: string; otpCode: string; newPassword: string }) =>
+    requestJson<{ success: boolean; message: string }>('/api/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  changePassword: (token: string, payload: { currentPassword: string; newPassword: string }) =>
+    requestJson<{ success: boolean; message: string }>('/api/auth/change-password', {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}` },
       body: JSON.stringify(payload),
     }),
 }
