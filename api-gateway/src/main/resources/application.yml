@@ -18,17 +18,29 @@ spring:
               - OPTIONS
             allowedHeaders: "*"
       routes:
-        # Route 1: Auth Service (Đăng ký, Đăng nhập, Xác thực Token) - Public
+        # Route 1: Auth Service (Đăng ký, Đăng nhập, OTP, Đổi/Quên mật khẩu) - Public
         - id: auth-service
           uri: ${AUTH_SERVICE_URL:http://localhost:8082}
           predicates:
             - Path=/api/auth/**
 
-        # Route 2: Catalog Service (Tra cứu danh mục linh kiện & SSE Stream) - Public
-        - id: catalog-service
+        # Route 2a: Catalog Service - Xem danh mục & SSE Stream (Public GET)
+        - id: catalog-service-public
           uri: ${CATALOG_SERVICE_URL:http://localhost:8081}
           predicates:
             - Path=/api/products/**
+            - Method=GET
+
+        # Route 2b: Catalog Service - Thêm/Sửa/Xóa linh kiện (Yêu cầu ROLE_ADMIN)
+        - id: catalog-service-admin
+          uri: ${CATALOG_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/products/**
+            - Method=POST,PUT,DELETE
+          filters:
+            - name: AuthenticationFilter
+              args:
+                requiredRole: ROLE_ADMIN
 
         # Route 3: Order Service (Tạo và quản lý đơn hàng) - Yêu cầu xác thực JWT qua Filter
         - id: order-service
@@ -44,7 +56,18 @@ spring:
           predicates:
             - Path=/api/notifications/**
 
-        # Route 5: AI Assistant Service (Tư vấn cấu hình PC & RAG) - Public
+        # Route 5a: AI Assistant Service - Nạp lại tri thức RAG (Yêu cầu ROLE_ADMIN)
+        - id: ai-assistant-admin
+          uri: ${AI_SERVICE_URL:http://localhost:8085}
+          predicates:
+            - Path=/api/ai/reload-knowledge
+            - Method=POST
+          filters:
+            - name: AuthenticationFilter
+              args:
+                requiredRole: ROLE_ADMIN
+
+        # Route 5b: AI Assistant Service (Tư vấn cấu hình PC & RAG) - Public
         - id: ai-assistant-service
           uri: ${AI_SERVICE_URL:http://localhost:8085}
           predicates:

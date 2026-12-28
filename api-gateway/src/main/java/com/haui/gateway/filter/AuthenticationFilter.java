@@ -62,14 +62,22 @@ public class AuthenticationFilter extends AbstractGatewayFilterFactory<Authentic
                 String username = claims.getSubject();
                 Object userId = claims.get("userId");
                 Object role = claims.get("role");
+                String userRole = role != null ? role.toString() : "";
 
-                log.info("JWT xác thực thành công cho người dùng: {} (Role: {}) tại Gateway", username, role);
+                if (config.getRequiredRole() != null && !config.getRequiredRole().isBlank()
+                        && !config.getRequiredRole().equals(userRole)) {
+                    log.warn("Người dùng {} (Role: {}) không đủ quyền [{}] cho endpoint [{}]",
+                            username, userRole, config.getRequiredRole(), request.getURI().getPath());
+                    return onError(exchange, "Bạn không có quyền thực hiện thao tác quản trị này!", HttpStatus.FORBIDDEN);
+                }
+
+                log.info("JWT xác thực thành công cho người dùng: {} (Role: {}) tại Gateway", username, userRole);
 
                 // Chuyển tiếp định danh người dùng xuống downstream microservices
                 ServerHttpRequest mutatedRequest = exchange.getRequest().mutate()
                         .header("X-User-Name", username)
                         .header("X-User-Id", userId != null ? userId.toString() : "")
-                        .header("X-User-Role", role != null ? role.toString() : "")
+                        .header("X-User-Role", userRole)
                         .build();
 
                 return chain.filter(exchange.mutate().request(mutatedRequest).build());
@@ -94,6 +102,14 @@ public class AuthenticationFilter extends AbstractGatewayFilterFactory<Authentic
     }
 
     public static class Config {
-        // Cấu hình mở rộng nếu cần
+        private String requiredRole;
+
+        public String getRequiredRole() {
+            return requiredRole;
+        }
+
+        public void setRequiredRole(String requiredRole) {
+            this.requiredRole = requiredRole;
+        }
     }
 }
