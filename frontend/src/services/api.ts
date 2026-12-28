@@ -36,10 +36,34 @@ export const formatVnd = (amount: number): string =>
 
 export const catalogApi = {
   getAll: () => requestJson<Product[]>('/api/products'),
+  create: (token: string, payload: Omit<Product, 'id'>) =>
+    requestJson<Product>('/api/products', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+  update: (token: string, id: string, payload: Partial<Product>) =>
+    requestJson<Product>(`/api/products/${id}`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}` },
+      body: JSON.stringify(payload),
+    }),
+  remove: (token: string, id: string) =>
+    fetch(`/api/products/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    }).then((res) => {
+      if (!res.ok) throw new Error(`Lỗi HTTP ${res.status}`)
+    }),
 }
 
 export const aiApi = {
   health: () => requestJson<AiHealthStatus>('/api/ai/health'),
+  reloadKnowledge: (token: string) =>
+    requestJson<{ status: string; knowledge_chunks: number }>('/api/ai/reload-knowledge', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` },
+    }),
   chat: (message: string, budget?: number, purpose?: string) =>
     requestJson<AiChatResponse>('/api/ai/chat', {
       method: 'POST',

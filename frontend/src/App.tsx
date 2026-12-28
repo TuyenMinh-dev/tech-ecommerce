@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { AdminView } from './components/AdminView'
 import { AiAdvisorView } from './components/AiAdvisorView'
 import { AuthModal } from './components/AuthModal'
 import { CartDrawer } from './components/CartDrawer'
@@ -38,28 +39,51 @@ export default function App() {
     }
   })
 
-  useEffect(() => {
-    const init = async () => {
+  const refreshCatalog = useCallback(async () => {
+    try {
+      const list = await catalogApi.getAll()
+      if (Array.isArray(list) && list.length > 0) {
+        setProducts(list)
+        setUsingFallback(false)
+        setBackendOnline(true)
+      }
+    } catch {
+      setProducts(FALLBACK_PRODUCTS)
+      setUsingFallback(true)
       try {
-        const list = await catalogApi.getAll()
-        if (Array.isArray(list) && list.length > 0) {
-          setProducts(list)
-          setUsingFallback(false)
-          setBackendOnline(true)
-        }
+        await aiApi.health()
+        setBackendOnline(true)
       } catch {
-        setProducts(FALLBACK_PRODUCTS)
-        setUsingFallback(true)
-        try {
-          await aiApi.health()
-          setBackendOnline(true)
-        } catch {
-          setBackendOnline(false)
-        }
+        setBackendOnline(false)
       }
     }
-    void init()
   }, [])
+
+  useEffect(() => {
+    void refreshCatalog()
+  }, [refreshCatalog])
+
+  // Lắng nghe luồng Server-Sent Events (SSE) từ Catalog WebFlux để cập nhật sản phẩm real-time
+  useEffect(() => {
+    if (!backendOnline || usingFallback || typeof EventSource === 'undefined') return
+    const es = new EventSource('/api/products/stream')
+    es.onmessage = (event) => {
+      try {
+        const updated = JSON.parse(event.data) as Product
+        if (!updated?.sku) return
+        setProducts((prev) => {
+          const exists = prev.some((p) => p.id === updated.id || p.sku === updated.sku)
+          if (exists) {
+            return prev.map((p) => (p.id === updated.id || p.sku === updated.sku ? updated : p))
+          }
+          return [updated, ...prev]
+        })
+      } catch {
+        // ignore malformed sse frame
+      }
+    }
+    return () => es.close()
+  }, [backendOnline, usingFallback])
 
   const showToast = (msg: string) => {
     setToast(msg)
@@ -113,6 +137,7 @@ export default function App() {
   const handleLogout = () => {
     setUser(null)
     localStorage.removeItem(AUTH_STORAGE_KEY)
+    if (activeTab === 'admin') setActiveTab('catalog')
     showToast('Đã đăng xuất')
   }
 
@@ -168,6 +193,15 @@ export default function App() {
 
         {activeTab === 'orders' && (
           <OrdersView user={user} onOpenAuth={() => setAuthOpen(true)} />
+        )}
+
+        {activeTab === 'admin' && (
+          <AdminView
+            user={user}
+            products={products}
+            onRefreshCatalog={refreshCatalog}
+            onNotify={showToast}
+          />
         )}
       </main>
 
