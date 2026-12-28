@@ -1,8 +1,8 @@
-import { Bot, Cpu, Headphones, LogOut, Package, Search, ShieldCheck, ShoppingCart, Truck, User, X } from 'lucide-react'
+import { Bot, Cpu, Headphones, Package, Search, Shield, ShieldCheck, ShoppingCart, Truck, User, X } from 'lucide-react'
 import { formatVnd } from '../services/api'
 import { AuthUser } from '../types'
 
-export type ActiveTab = 'catalog' | 'ai' | 'orders'
+export type ActiveTab = 'catalog' | 'ai' | 'orders' | 'admin'
 
 interface HeaderProps {
   activeTab: ActiveTab
@@ -156,6 +156,15 @@ export function Header({
               <Package size={16} />
               Đơn hàng & Thông báo
             </button>
+            {user?.role === 'ROLE_ADMIN' && (
+              <button
+                className={`nav-tab ${activeTab === 'admin' ? 'active' : ''}`}
+                onClick={() => onTabChange('admin')}
+              >
+                <Shield size={16} />
+                Quản trị (Admin)
+              </button>
+            )}
           </nav>
 
           <div className="hot-keywords">
